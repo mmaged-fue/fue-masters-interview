@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book your online interview for Masters Programs at FUE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      position: relative;
+      min-height: 100vh;
+      font-family: sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("https://services.fue.edu.eg/applyonline2025/images/photo_img_2.jpeg") no-repeat center center/cover;
+      filter: blur(2px);
+      z-index: -2;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 0, 0, 0.2); /* overlay أحمر فاتح شفاف */
+      z-index: -1;
+    }
+  </style>
+</head>
+<body class="font-sans">
+  <!-- شاشة اختيار اللغة -->
+  <section id="language-screen" class="flex items-center justify-center min-h-screen">
+    <div class="bg-white bg-opacity-80 shadow-lg rounded-2xl p-10 text-center max-w-lg w-full backdrop-blur">
+      <!-- اللوجو -->
+      <img
+        src="https://images.wuzzuf-data.net/files/company_logo/Future-University-In-Egypt-Egypt-2136-1520946548.png"
+        alt="Future University Logo"
+        class="mx-auto mb-6 w-28 h-auto"
+      />
+      <!-- العنوان -->
+      <h1 class="text-2xl font-bold mb-4 text-black">
+        Book your online interview for Masters Programs at FUE
+      </h1>
+      <h1 class="text-xl font-semibold mb-6 text-black">
+        إحجز موعد المقابلة الخاصة بك للالتحاق ببرنامج الماجستير بجامعة المستقبل
+      </h1>
+      <!-- أزرار اللغة -->
+      <div class="flex gap-6 justify-center">
+        <button onclick="setLanguage('ar')" class="bg-blue-600 text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition">🇪🇬 العربية</button>
+        <button onclick="setLanguage('en')" class="bg-purple-600 text-white px-6 py-3 rounded-xl hover:bg-purple-700 transition">🇬🇧 English</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة التخصصات -->
+  <section id="specialties-screen" class="hidden min-h-screen flex flex-col">
+    <div class="text-center py-10">
+      <h1 id="title" class="text-3xl font-bold text-white mb-4"></h1>
+      <p id="subtitle" class="text-white"></p>
+    </div>
+    <div class="max-w-6xl mx-auto px-4 flex-grow">
+      <div id="specialties-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+    </div>
+    <footer class="text-center py-6 text-white mt-10 bg-white bg-opacity-20 backdrop-blur rounded-t-2xl">
+      Future University in Egypt © 2025
+    </footer>
+  </section>
+
+  <script>
+    const data = {
+      ar: {
+        title: "إحجز موعد المقابلة الخاصة بك للالتحاق ببرنامج الماجستير بجامعة المستقبل",
+        subtitle: "اختر التخصص المناسب ليك واضغط للحجز مباشرة",
+        specialties: [
+          { name: "علاج الجذور", icon: "🦷", link: "https://fuelms.zoom.us/meeting/register/BGCtmWkMRlq-W3aYQYYJgQ" },
+          { name: "ترميم وتجميل الاسنان", icon: "✨", link: "https://fuelms.zoom.us/meeting/register/pQiHSxSfSEWywFL-uPbkiw" },
+          { name: "جراحة الفم والوجه والفكين", icon: "🩺", link: "https://fuelms.zoom.us/meeting/register/_p0-Lo9tQG-vTGr-nr9kPQ" },
+          { name: "طب أسنان الأطفال", icon: "👶", link: "https://fuelms.zoom.us/meeting/register/X4wC3l6cSYK-BQLqxT0bxQ" },
+          { name: "طب الفم وأمراض اللثة والتشخيص", icon: "🪥", link: "https://fuelms.zoom.us/meeting/register/ul64Oek-RcykXwK4HLGZsw" },
+          { name: "الاستعاضة الصناعية", icon: "🦷", link: "https://fuelms.zoom.us/meeting/register/Zm1tpKcqRP2fE1Y9XlXpdw" },
+          { name: "الأشعة", icon: "📸", link: "https://fuelms.zoom.us/meeting/register/bwPJpbBLR8ey1Gs7dCG9RA" },
+          { name: "بيولوجيا الفم", icon: "🧬", link: "https://fuelms.zoom.us/meeting/register/FjBW-K98S2aRqmgJwJEtGw" },
+          { name: "باثولوجيا الفم", icon: "🧪", link: "https://fuelms.zoom.us/meeting/register/iUbUMA3CRmGKwOirZf0rZw" },
+          { name: "تقويم الأسنان", icon: "😁", link: "https://fuelms.zoom.us/meeting/register/cRNZBcG5Rn6z-WC_XlE5iQ" },
+          { name: "خواص المواد", icon: "⚙️", link: "https://fuelms.zoom.us/meeting/register/S39wjZxFS_qt1AjFk-_I5Q" }
+        ]
+      },
+      en: {
+        title: "Book your online interview for Masters Programs at FUE",
+        subtitle: "Choose your specialty and click to book instantly",
+        specialties: [
+          { name: "Endodontic Treatment", icon: "🦷", link: "https://fuelms.zoom.us/meeting/register/BGCtmWkMRlq-W3aYQYYJgQ" },
+          { name: "Conservative Dentistry", icon: "✨", link: "https://fuelms.zoom.us/meeting/register/pQiHSxSfSEWywFL-uPbkiw" },
+          { name: "Oral & Maxillofacial Surgery", icon: "🩺", link: "https://fuelms.zoom.us/meeting/register/_p0-Lo9tQG-vTGr-nr9kPQ" },
+          { name: "Pediatric Dentistry", icon: "👶", link: "https://fuelms.zoom.us/meeting/register/X4wC3l6cSYK-BQLqxT0bxQ" },
+          { name: "Oral Medicine, Diagnosis & Periodontology", icon: "🪥", link: "https://fuelms.zoom.us/meeting/register/ul64Oek-RcykXwK4HLGZsw" },
+          { name: "Prosthetic Dentistry", icon: "🦷", link: "https://fuelms.zoom.us/meeting/register/Zm1tpKcqRP2fE1Y9XlXpdw" },
+          { name: "Radiology", icon: "📸", link: "https://fuelms.zoom.us/meeting/register/bwPJpbBLR8ey1Gs7dCG9RA" },
+          { name: "Oral Biology", icon: "🧬", link: "https://fuelms.zoom.us/meeting/register/FjBW-K98S2aRqmgJwJEtGw" },
+          { name: "Oral Pathology", icon: "🧪", link: "https://fuelms.zoom.us/meeting/register/iUbUMA3CRmGKwOirZf0rZw" },
+          { name: "Orthodontics", icon: "😁", link: "https://fuelms.zoom.us/meeting/register/cRNZBcG5Rn6z-WC_XlE5iQ" },
+          { name: "Biomaterials", icon: "⚙️", link: "https://fuelms.zoom.us/meeting/register/S39wjZxFS_qt1AjFk-_I5Q" }
+        ]
+      }
+    };
+
+    function setLanguage(lang) {
+      document.getElementById("language-screen").classList.add("hidden");
+      document.getElementById("specialties-screen").classList.remove("hidden");
+      document.getElementById("title").innerText = data[lang].title;
+      document.getElementById("subtitle").innerText = data[lang].subtitle;
+      const grid = document.getElementById("specialties-grid");
+      grid.innerHTML = "";
+      data[lang].specialties.forEach(s => {
+        const card = document.createElement("a");
+        card.href = s.link;
+        card.target = "_blank"; // يفتح في تبويب جديد
+        card.className = "p-6 rounded-2xl shadow hover:shadow-lg transition transform hover:-translate-y-1 text-center text-black bg-gradient-to-br from-white/80 to-white/50 backdrop-blur";
+        card.innerHTML = `<div class="text-4xl mb-4">${s.icon}</div><h2 class="text-lg font-semibold">${s.name}</h2>`;
+        grid.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>
